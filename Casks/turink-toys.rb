@@ -10,15 +10,15 @@
 # unsigned build launch without the user visiting System Settings.
 
 cask "turink-toys" do
-  version "0.2.1"
-  sha256 "6a06e77af631df667bcd094bbc13a87a9087956f77fdc842ec22a86fe03595f1"
+  version "0.3.0"
+  sha256 "25b48b30fceef261a5514bbf8a28871be40d219928fd8401f889b637ac64ea98"
 
   url "https://github.com/reinlainer/turink-toys/releases/download/v#{version}/turink-toys-#{version}.zip"
   name "Turink Toys"
   desc "Utilities that people and AI agents drive through the same core"
   homepage "https://github.com/reinlainer/turink-toys"
 
-  depends_on macos: :big_sur
+  depends_on macos: :ventura
 
   app "Turink Toys.app"
   binary "#{appdir}/Turink Toys.app/Contents/Resources/app/packages/cli/bin/turink-toys"
@@ -29,5 +29,14 @@ cask "turink-toys" do
         must_succeed: false
   end
 
-  zap trash: "~/Library/Application Support/turink-toys"
+  # The wheel reverser's launch agent and the proxy tunnel daemon are withdrawn
+  # only on zap. An uninstall directive would also run on every upgrade and
+  # silently turn them off. Stopping the tunnel daemon restores the routes and
+  # DNS before it exits.
+  zap launchctl: ["toys.turink.app.scroll-reverser", "com.turink.toys.tunnel"],
+      delete:    [
+        "/Library/LaunchDaemons/com.turink.toys.tunnel.plist",
+        "/Library/Application Support/turink-toys",
+      ],
+      trash:     "~/Library/Application Support/turink-toys"
 end
