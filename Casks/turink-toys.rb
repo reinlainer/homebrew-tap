@@ -10,8 +10,8 @@
 # build that is not notarised launch without the user visiting System Settings.
 
 cask "turink-toys" do
-  version "0.4.0"
-  sha256 "132b0819561fd3d35a9b6884154f6862872c4c0a4fdc50f57485fb0b19293594"
+  version "0.5.0"
+  sha256 "e1fd66073b1bad131ceeaf345c08ffa05c036f5b1438921ba825561f34662964"
 
   url "https://github.com/reinlainer/turink-toys/releases/download/v#{version}/turink-toys-#{version}.zip"
   name "Turink Toys"
